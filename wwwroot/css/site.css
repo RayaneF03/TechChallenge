@@ -74,13 +74,21 @@ a:hover {
 }
 
 .btn {
-  border-radius: 999px;
+  border-radius: 999px !important;
   font-weight: 600;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
     background-color 0.2s ease,
     border-color 0.2s ease;
+}
+
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"],
+a.btn {
+  border-radius: 999px !important;
 }
 
 .btn:hover {
@@ -458,6 +466,7 @@ a:hover {
   transition:
     background-color 0.18s ease,
     transform 0.18s ease;
+  background: rgba(248, 242, 237, 0.45);
 }
 
 .site-content-card .table tbody tr:hover {
@@ -808,6 +817,223 @@ a:hover {
 .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: start;
+}
+
+/* Usuario Action Buttons */
+.usuario-novo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--site-primary),
+    var(--site-primary-strong)
+  );
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  margin-bottom: 1rem;
+  transition: all 0.2s ease;
+}
+
+.usuario-novo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(216, 93, 114, 0.2);
+}
+
+.usuario-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  margin-right: 0.4rem;
+}
+
+.usuario-btn--admin {
+  background: rgba(216, 93, 114, 0.12);
+  color: var(--site-primary) !important;
+  border: 1px solid var(--site-primary);
+}
+
+.usuario-btn--admin:hover {
+  background: var(--site-primary);
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+.usuario-btn--editar {
+  background: rgba(216, 93, 114, 0.12);
+  color: var(--site-primary) !important;
+  border: 1px solid var(--site-primary);
+}
+
+.usuario-btn--editar:hover {
+  background: var(--site-primary);
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+.usuario-btn--perfil {
+  background: rgba(216, 93, 114, 0.12);
+  color: var(--site-primary) !important;
+  border: 1px solid var(--site-primary);
+}
+
+.usuario-btn--perfil:hover {
+  background: var(--site-primary);
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+.usuario-btn--excluir {
+  background: rgba(217, 85, 85, 0.12);
+  color: var(--site-danger) !important;
+  border: 1px solid var(--site-danger);
+}
+
+.usuario-btn--excluir:hover {
+  background: var(--site-danger);
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+.usuario-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(216, 93, 114, 0.15);
+  color: var(--site-primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-right: 0.4rem;
+}
+
+.usuario-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Account / Logout Button */
+.tc-account {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-left: auto;
+}
+
+.tc-account-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--site-text);
+}
+
+.tc-account-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.tc-account-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--site-text);
+  white-space: nowrap;
+}
+
+.tc-logout-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tc-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tc-nav-button button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  cursor: inherit;
+}
+
+.tc-nav-button-danger {
+  background: rgba(217, 85, 85, 0.12);
+  color: var(--site-danger) !important;
+  border: 1px solid var(--site-danger);
+}
+
+.tc-nav-button-danger:hover {
+  background: var(--site-danger);
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+.tc-nav-button-login {
+  background: rgba(216, 93, 114, 0.12);
+  color: var(--site-primary) !important;
+  border: 1px solid var(--site-primary);
+}
+
+.tc-nav-button-login:hover {
+  background: var(--site-primary);
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+.tc-nav-button-register {
+  background: rgba(216, 93, 114, 0.12);
+  color: var(--site-primary) !important;
+  border: 1px solid var(--site-primary);
+}
+
+.tc-nav-button-register:hover {
+  background: var(--site-primary);
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+.tc-auth-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-left: auto;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder,

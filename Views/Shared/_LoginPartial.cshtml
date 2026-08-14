@@ -3,18 +3,41 @@
 
 @if (SignInManager.IsSignedIn(User))
 {
-    <div class="auth-box">
-        <span class="auth-greeting">Olá, @User.Identity?.Name!</span>
-        <form asp-controller="Account" asp-action="Logout" method="post">
-        @Html.AntiForgeryToken()
-            <button type="submit" class="btn btn-sm btn-light auth-button">Sair</button>
+    <div class="tc-account"> <span class="tc-account-status"> <span class="tc-account-dot"></span>
+        ONLINE </span>
+
+        <span class="tc-account-name">
+            @User.Identity?.Name
+        </span>
+
+        <form asp-action="Logout" method="post" class="tc-logout-form">
+            @Html.AntiForgeryToken()
+
+            <form asp-controller="Account" asp-action="Logout" type="submit" class="tc-nav-button tc-nav-button-danger">
+                @Html.AntiForgeryToken()
+                <button>
+                    <span>SAIR</span>
+                    <strong>↗</strong>
+                </button>
+            </form>
         </form>
     </div>
+
 }
 else
 {
-    <div class="auth-box auth-actions">
-        <a asp-controller="Account" asp-action="Register" class="btn btn-sm btn-outline-light auth-button">Cadastro</a>
-        <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-light auth-button">Entrar</a>
+
+    <div class="tc-auth-nav">
+
+        <a asp-controller="Account" asp-action="Register" class="tc-nav-button tc-nav-button-register">
+            <span>REGISTRAR-SE</span>
+            <strong>+</strong>
+        </a>
+
+        <a asp-controller="Account" asp-action="Login" class="tc-nav-button tc-nav-button-login">
+            <span>ENTRAR</span>
+            <strong>→</strong>
+        </a>
+
     </div>
 }

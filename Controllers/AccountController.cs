@@ -10,7 +10,6 @@ public class AccountController : Controller
     private readonly SignInManager<IdentityUser> _signInManager;
     private readonly RoleManager<IdentityRole> _roleManager;
 
-
     public AccountController(UserManager<IdentityUser> userManager,SignInManager<IdentityUser> signInManager,RoleManager<IdentityRole> roleManager)
     {
         _userManager = userManager;
@@ -155,7 +154,7 @@ public class AccountController : Controller
         await _signInManager.SignOutAsync();
 
 
-        return RedirectToAction("Index","Tech");
+        return RedirectToAction("Index","Home");
     }
 
 

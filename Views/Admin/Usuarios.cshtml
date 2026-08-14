@@ -1,60 +1,78 @@
 @model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
 @{
     ViewData["Title"] = "Cadastro de Usuários";
-    var rolesUsuario = ViewBag.RolesUsuarios as Dictionary<string,string>;
+    var rolesUsuario = ViewBag.rolesUsuarios as Dictionary<string, string>;
 }
 
-<div class="container mt-4">
+<a asp-action="CriarUsuario" class="usuario-novo-btn">
+    NOVO USUÁRIO
+</a>
+<div class="table-reponsive">
+    <table class="table">
+        <thead class="table-hover">
+            <tr>
+                <th>E-MAIL</th>
+                <th>PERFIL</th>
+                <th>AÇÕES</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var usuario in Model)
+                {
+                    <tr>
+                        <td>
+                            @usuario.Email
+                        </td>
+                        <td>
+                            <div class="usuario-acoes">
 
-    <div class="table-reponsive">
-        <table>
-            <thead>
-                <tr>
-                    <th>E-mail</th>
-                    <th>Perfil</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if(Model.Any()){
-                    foreach(var usuario in Model){
-                        <tr>
-                            <td>
-                                @usuario.Email
-                            </td>
-                            <td>
-                                @if(rolesUsuario != null){
-                                    foreach(var role in rolesUsuario){
-                                        @if(usuario.Id == role.Key.ToString())
-                                        {
-                                        <span class="badge bg-primary">
-                                            @role.Value
-                                        </span>
-                                        }
-                                    }
-                                }else{
-                                    <span class="badge bg-secondary">
-                                        Sem Perfil
+                                @if (rolesUsuario != null &&
+                                     rolesUsuario.TryGetValue(usuario.Id, out var perfil) &&
+                                     perfil == "Admin")
+                                {
+                                    <span class="usuario-admin-badge">
+                                        ADMIN
                                     </span>
                                 }
-                            </td>
-                            <td>
-                                <a asp-action="TornarAdmin" asp-route-id="@usuario.Id">Tornar Admin</a> |
-                                <a asp-action="TrocarPerfil" asp-route-id="@usuario.Id">Editar</a> |
-                                <a asp-action="ExcluirUsuario" asp-route-id="@usuario.Id">Excluir</a> 
-                            </td>
-                        </tr>
-                    }
-                }else{
-                    <tr>
-                        <td colspan="3" class="text-center py-4">
-                                Nenhum Usuário Cadastrado.
+                                else
+                                {
+                                    <a asp-action="TornarAdmin" asp-route-id="@usuario.Id" class="usuario-btn usuario-btn--admin">
+                                        TORNAR ADMIN
+                                    </a>
+                                }
+
+                                <a asp-action="EditarUsuario" asp-route-id="@usuario.Id"
+                                   class="usuario-btn usuario-btn--editar">
+                                    EDITAR
+                                </a>
+
+                                <a asp-action="TrocarPerfil" asp-route-id="@usuario.Id" class="usuario-btn usuario-btn--perfil">
+                                    TROCAR PERFIL
+                                </a>
+
+                                <a asp-action="ExcluirUsuario" asp-route-id="@usuario.Id"
+                                   class="usuario-btn usuario-btn--excluir">
+                                    EXCLUIR
+                                </a>
+
+                            </div>
                         </td>
                     </tr>
                 }
-            </tbody>
-        </table>
-    </div>
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" class="text-center py-4">
+                        Nenhum Usuário Cadastrado.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 
 
 </div>

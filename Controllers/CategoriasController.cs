@@ -10,7 +10,7 @@ using TechChallenge;
 
 namespace TechChallenge.Controllers
 {
-[Authorize(Roles = "Professor, Admin")]
+    [Authorize(Roles = "Admin, Professor")]
     public class CategoriasController : Controller
     {
         private readonly AppDbContext _context;
@@ -20,6 +20,7 @@ namespace TechChallenge.Controllers
             _context = context;
         }
 
+        [AllowAnonymous]
         // GET: Categorias
         public async Task<IActionResult> Index()
         {

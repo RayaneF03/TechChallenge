@@ -71,21 +71,91 @@ public class AdminController : Controller
         }
         return RedirectToAction("Usuarios");
     }
-// TrocarPerfil GET
+
+    [HttpGet]
     public async Task<IActionResult> TrocarPerfil(string id)
     {
         var rolesDisponiveis = _roleManager.Roles.ToList();
+        var roles = _roleManager.Roles.ToList();
         var usuario = await _userManager.FindByIdAsync(id);
-        ViewBag.RolesDisponiveis = rolesDisponiveis;
+        ViewBag.rolesDisponiveis = rolesDisponiveis;
         return View(usuario);
     }
 
-
-
-    // TrocarPerfil POST
     [HttpPost]
-     public async Task<IActionResult> TrocarPerfil(string idUser, string role)
+    public async Task<IActionResult> TrocarPerfil(string idUser, string role)
     {
-        return View("Usuarios");      
+        var usuario = await _userManager.FindByIdAsync(idUser);
+
+        if (usuario == null)
+        {
+            return NotFound();
+        }
+
+        var rolesAtuais = await _userManager.GetRolesAsync(usuario);
+
+        if (rolesAtuais.Any())
+        {
+            await _userManager.RemoveFromRolesAsync(usuario, rolesAtuais);
+        }
+
+        await _userManager.AddToRoleAsync(usuario, role);
+
+        return RedirectToAction("Usuarios");
     }
+
+    //editar
+
+    [HttpGet]
+public async Task<IActionResult> EditarUsuario(string id)
+{
+    var usuario = await _userManager.FindByIdAsync(id);
+
+    if (usuario is null)
+        return NotFound();
+
+    return View(usuario);
+}
+
+[HttpPost]
+public async Task<IActionResult> EditarUsuario(string id, string email)
+{
+    var usuario = await _userManager.FindByIdAsync(id);
+
+    if (usuario is null)
+        return NotFound();
+
+    usuario.Email = email;
+    usuario.UserName = email;
+
+    await _userManager.UpdateAsync(usuario);
+
+    return RedirectToAction("Usuarios");
+}
+
+//deletar
+
+[HttpGet]
+public async Task<IActionResult> DeletarUsuario(string id)
+{
+    var usuario = await _userManager.FindByIdAsync(id);
+
+    if (usuario is null)
+        return NotFound();
+
+    return View(usuario);
+}
+
+[HttpPost]
+public async Task<IActionResult> ExcluirUsuarioConfirmado(string id)
+{
+    var usuario = await _userManager.FindByIdAsync(id);
+
+    if (usuario is null)
+        return NotFound();
+
+    await _userManager.DeleteAsync(usuario);
+
+    return RedirectToAction("Usuarios");
+}
 }

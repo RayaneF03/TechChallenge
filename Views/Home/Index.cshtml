@@ -3,17 +3,58 @@
     var teste = "Ola, bem vindo";
 }
 
-<div class="container text-center mt-5">
-    <h1 class="display-4 fw-bold">@teste</h1>
-    <p class="lead text-muted">Plataforma de Projetos e Inovação Estudantil</p>
+<section class="hero-panel">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="hero-kicker">Plataforma acadêmica moderna</span>
+            <h1 class="display-4 fw-bold mb-3">@teste</h1>
+            <p class="hero-lead mb-4">Organize alunos, equipes, professores e projetos em uma experiência visual mais clara, elegante e pronta para crescer.</p>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                <a asp-controller="Tech" asp-action="Dashboard" class="btn btn-primary btn-lg">Ver dashboard</a>
+                <a asp-controller="Alunos" asp-action="Index" class="btn btn-outline-light btn-lg">Gerenciar alunos</a>
+                <a asp-controller="Projetos" asp-action="Index" class="btn btn-outline-secondary btn-lg">Explorar projetos</a>
+            </div>
+            <div class="hero-metrics">
+                <div class="hero-metric">
+                    <strong>4+</strong>
+                    <span>frentes de gestão</span>
+                </div>
+                <div class="hero-metric">
+                    <strong>100%</strong>
+                    <span>visual responsivo</span>
+                </div>
+                <div class="hero-metric">
+                    <strong>1</strong>
+                    <span>painel centralizado</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-side-card">
+                <span class="hero-badge">Fluxo de trabalho</span>
+                <h2 class="h4 fw-bold mt-3">Tudo em um só lugar</h2>
+                <p class="text-body-secondary mb-0">Crie equipes, acompanhe desafios e mantenha cada cadastro organizado com navegação mais limpa e leitura mais confortável.</p>
+                <div class="hero-side-list mt-4">
+                    <div><span>01</span><p>Cadastros mais acessíveis</p></div>
+                    <div><span>02</span><p>Tabelas e formulários com mais respiro</p></div>
+                    <div><span>03</span><p>Ações importantes destacadas no topo</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <hr class="my-4"/>
-
-    <p class="fs-5">O lugar onde suas ideias viram projetos reais</p>
-
-    <ul class="list-unstyled mt-4 fs-5">
-        <li>✅ Crie equipes e projetos</li>
-        <li>✅ Participe de desafios</li>
-        <li>✅ Ganhe pontos e suba no ranking</li>
-    </ul>
-</div>
+<section class="feature-grid mt-4">
+    <div class="feature-card">
+        <h3>Equipe</h3>
+        <p>Conecte alunos e professores em grupos organizados para cada projeto.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Projetos</h3>
+        <p>Acompanhe entregas, categorias e evolução dos desafios com uma visão clara.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Controle</h3>
+        <p>Mantenha a operação simples com navegação rápida e ações bem distribuídas.</p>
+    </div>
+</section>

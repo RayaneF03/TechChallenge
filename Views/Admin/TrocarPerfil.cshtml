@@ -1,14 +1,22 @@
+// TrocarPerfil
+
+
 @model Microsoft.AspNetCore.Identity.IdentityUser
 @{
-    
-    var rolesDisponiveis = ViewBag.rolesDisponiveis;
+    ViewData["Title"] = "Trocar Perfil do Usuário";
+    var rolesDisponiveis = ViewBag.RolesDisponiveis as List<Microsoft.AspNetCore.Identity.IdentityRole>;
 }
 
-<form method="post" action="TrocarPerfil">
-    <input type="hidden" name="idUser" value="@Model.Id" />
-    @foreach(var role in ViewBag.rolesDisponiveis)
-    {
-    <select name="jose"><option value="role.id"></option></select>
-    }
-    <input type="submit" value="Enviar" />
+<form method="post" asp-action="TrocarPerfil" asp-controller="Admin">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div class="form-group">
+        <label for="role">Selecione o novo perfil:</label>
+        <select class="form-control" id="role" name="role">
+            @foreach (var role in rolesDisponiveis)
+            {
+                <option value="@role.Name">@role.Name</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Trocar Perfil</button>
 </form>

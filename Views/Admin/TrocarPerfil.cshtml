@@ -1,0 +1,14 @@
+@model Microsoft.AspNetCore.Identity.IdentityUser
+@{
+    
+    var rolesDisponiveis = ViewBag.rolesDisponiveis;
+}
+
+<form method="post" action="TrocarPerfil">
+    <input type="hidden" name="idUser" value="@Model.Id" />
+    @foreach(var role in ViewBag.rolesDisponiveis)
+    {
+    <select name="jose"><option value="role.id"></option></select>
+    }
+    <input type="submit" value="Enviar" />
+</form>

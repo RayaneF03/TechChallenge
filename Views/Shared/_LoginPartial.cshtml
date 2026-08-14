@@ -5,7 +5,7 @@
 {
     <div class="auth-box">
         <span class="auth-greeting">Olá, @User.Identity?.Name!</span>
-        <form asp-action="Logout" method="post" class="auth-form">
+        <form asp-controller="Account" asp-action="Logout" method="post">
         @Html.AntiForgeryToken()
             <button type="submit" class="btn btn-sm btn-light auth-button">Sair</button>
         </form>

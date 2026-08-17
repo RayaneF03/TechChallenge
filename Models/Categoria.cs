@@ -4,6 +4,7 @@ namespace TechChallenge;
 
 public class Categoria
 {
+    [Range(0, int.MaxValue, ErrorMessage = "O ID deve ser válido")]
     public int Id { get; set; }
 
     [Required(ErrorMessage = "O nome da categoria é obrigatório")]
@@ -15,11 +16,14 @@ public class Categoria
     [Display(Name = "Descrição")]
     public string? Descricao { get; set; }
 
+    [StringLength(7, ErrorMessage = "A cor deve ter no máximo 7 caracteres")]
     [Display(Name = "Cor no Dashboard")]
     public string? Cor { get; set; }  // Ex: "#ff6b6b", "#4ecdc4"
 
     [Display(Name = "Ativa")]
     public bool Ativa { get; set; } = true;
 
+    [Required(ErrorMessage = "A data de cadastro é obrigatória")]
+    [DataType(DataType.DateTime)]
     public DateTime DataCadastro { get; set; } = DateTime.Now;
 }
